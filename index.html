@@ -738,6 +738,11 @@
     .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem; }
     @media (max-width: 600px) { .field-row { grid-template-columns: 1fr; } }
     .form-note { font-size: 0.8rem; color: var(--muted); }
+    .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+    .form-status { margin-top: 1rem; font-size: 0.92rem; min-height: 1.2em; }
+    .form-status.fout { color: #9B2C1F; }
+    .form-status.ok { color: var(--ink); font-weight: 600; }
+    .field.fout input, .field.fout select, .field.fout textarea { border-bottom-color: #9B2C1F; }
 
     /* ---------- footer ---------- */
     footer { background: var(--ink); color: var(--paper); padding: clamp(4rem, 8vw, 6rem) var(--gut) 2.5rem; }
@@ -1659,6 +1664,187 @@ a, button { -webkit-tap-highlight-color: transparent; }
     </div>
 </section>
 
+<div class="figures">
+    <div class="figures-grid">
+        <div class="fig rv"><div class="fig-num" data-count="30" data-suffix="+">30+</div><div class="fig-lab">Jaar ervaring</div></div>
+        <div class="fig rv"><div class="fig-num" data-count="5000" data-suffix="+">5000+</div><div class="fig-lab">Projecten geplaatst</div></div>
+        <div class="fig rv"><div class="fig-num" data-count="1000" data-suffix="+">1000+</div><div class="fig-lab">Klanten in Limburg &amp; ver daarbuiten</div></div>
+        <div class="fig rv"><div class="fig-num" data-count="1" data-suffix="">1</div><div class="fig-lab">Aanspreekpunt, van schets tot montage</div></div>
+    </div>
+</div>
+
+<section class="klanten" id="klanten">
+    <div class="sec-head rv">
+        <div>
+            <span class="label">Klanten</span>
+            <h2 class="display">Een greep uit<br><em>onze klanten.</em></h2>
+        </div>
+    </div>
+    <ul class="klant-wand rv">
+            <li class="klant"><img src="img/b070.png" alt="SD Worx" width="560" height="224" loading="lazy" decoding="async"></li>
+            <li class="klant"><img src="img/b071.png" alt="Plopsaland De Panne" width="560" height="224" loading="lazy" decoding="async"></li>
+            <li class="klant"><img src="img/b072.png" alt="Jessa Ziekenhuis" width="560" height="224" loading="lazy" decoding="async"></li>
+            <li class="klant"><img src="img/b073.png" alt="Hubo" width="560" height="224" loading="lazy" decoding="async"></li>
+            <li class="klant"><img src="img/b074.png" alt="Greenyard" width="560" height="224" loading="lazy" decoding="async"></li>
+            <li class="klant"><img src="img/b075.png" alt="Verelst" width="560" height="224" loading="lazy" decoding="async"></li>
+            <li class="klant"><img src="img/b076.png" alt="Sigma Coatings" width="560" height="224" loading="lazy" decoding="async"></li>
+            <li class="klant"><img src="img/b077.png" alt="MaxiWork" width="560" height="224" loading="lazy" decoding="async"></li>
+            <li class="klant"><img src="img/b078.png" alt="De Vlaamse Waterweg" width="560" height="224" loading="lazy" decoding="async"></li>
+            <li class="klant"><img src="img/b079.png" alt="UCLL Hogeschool" width="560" height="224" loading="lazy" decoding="async"></li>
+            <li class="klant"><img src="img/b080.png" alt="EL Systems" width="560" height="224" loading="lazy" decoding="async"></li>
+            <li class="klant"><img src="img/b081.png" alt="Grutman Home Decor" width="560" height="224" loading="lazy" decoding="async"></li>
+            <li class="klant"><img src="img/b082.png" alt="Socalim" width="560" height="224" loading="lazy" decoding="async"></li>
+            <li class="klant"><img src="img/b083.png" alt="Booot" width="560" height="224" loading="lazy" decoding="async"></li>
+            <li class="klant"><img src="img/b084.png" alt="F&amp;F Construct" width="560" height="224" loading="lazy" decoding="async"></li>
+            <li class="klant"><img src="img/b085.png" alt="Kachet" width="560" height="224" loading="lazy" decoding="async"></li>
+            <li class="klant"><img src="img/b086.png" alt="Van Mossel" width="560" height="224" loading="lazy" decoding="async"></li>
+            <li class="klant"><img src="img/b087.png" alt="Creneau International" width="560" height="224" loading="lazy" decoding="async"></li>
+            <li class="klant"><img src="img/b088.png" alt="ON IT" width="560" height="224" loading="lazy" decoding="async"></li>
+            <li class="klant"><img src="img/b089.png" alt="Varel Security Group" width="560" height="224" loading="lazy" decoding="async"></li>
+            <li class="klant"><img src="img/b090.png" alt="Auping" width="560" height="224" loading="lazy" decoding="async"></li>
+            <li class="klant"><img src="img/b091.png" alt="Benvitec" width="560" height="224" loading="lazy" decoding="async"></li>
+            <li class="klant"><img src="img/b092.png" alt="Tuaka Developers" width="560" height="224" loading="lazy" decoding="async"></li>
+            <li class="klant"><img src="img/b093.png" alt="Kolmont" width="560" height="224" loading="lazy" decoding="async"></li>
+            <li class="klant"><img src="img/b094.png" alt="ERA Nobis" width="560" height="224" loading="lazy" decoding="async"></li>
+            <li class="klant"><img src="img/b095.png" alt="Lieten-Lieten" width="560" height="224" loading="lazy" decoding="async"></li>
+            <li class="klant"><img src="img/b096.png" alt="ALK" width="560" height="224" loading="lazy" decoding="async"></li>
+            <li class="klant"><img src="img/b097.png" alt="loulou Pilates Studio" width="560" height="224" loading="lazy" decoding="async"></li>
+    </ul>
+    <p class="klant-noot rv">Staat uw logo hier nog niet bij? <a href="#contact" data-home>Laat het ons weten.</a></p>
+</section>
+
+<section class="reacties" id="reacties">
+    <div class="sec-head rv">
+        <div>
+            <span class="label">Referenties</span>
+            <h2 class="display">In hun<br><em>eigen woorden.</em></h2>
+        </div>
+    </div>
+    <div class="reactie-wand rv">
+        <figure class="reactie">
+            <blockquote>Wij zijn zeer tevreden voor de uitgevoerde werken. Bedankt voor de correcte samenwerking.</blockquote>
+            <figcaption>Cape Coatings</figcaption>
+        </figure>
+        <figure class="reactie">
+            <blockquote>Een heel mooi resultaat. We zijn tevreden. Bedankt.</blockquote>
+            <figcaption>Hartcentrum Hasselt</figcaption>
+        </figure>
+        <figure class="reactie">
+            <blockquote>Ik moet eerlijk zeggen dat ik het niet anders had verwacht, gezien de fijne ervaringen die ik in het verleden met jullie service heb gehad. Het is altijd prettig om te zien dat jullie betrokken en betrouwbaar blijven.</blockquote>
+            <figcaption>If Tech</figcaption>
+        </figure>
+        <figure class="reactie">
+            <blockquote>Ja, we zijn heel blij met het resultaat.</blockquote>
+            <figcaption>Jeta Consulting</figcaption>
+        </figure>
+        <figure class="reactie">
+            <blockquote>Ik ben echt onwijs tevreden over jullie diensten en services.</blockquote>
+            <figcaption>Fabian Office Center</figcaption>
+        </figure>
+        <figure class="reactie">
+            <blockquote>We zijn er trouwens supertevreden van, dankjewel voor de snelle service.</blockquote>
+            <figcaption>Optiek Unique</figcaption>
+        </figure>
+        <figure class="reactie">
+            <blockquote>Ze&eacute;r knap, super gedaan. Tot de volgende camionette.</blockquote>
+            <figcaption>Kitwerken Vanheel</figcaption>
+        </figure>
+        <figure class="reactie">
+            <blockquote>De auto is hier terug binnengebracht waarvoor dank. Hij ziet er super mooi uit.</blockquote>
+            <figcaption>Creneau International</figcaption>
+        </figure>
+        <figure class="reactie">
+            <blockquote>Heel tevreden, en fijne mensen bij Publi Belgium. Zo fijn dat er wordt meegedacht.</blockquote>
+            <figcaption>B Classic</figcaption>
+        </figure>
+        <figure class="reactie">
+            <blockquote>Ik was zelf toevallig aanwezig en we zijn zeer tevreden. Nogmaals bedankt voor de snelle service.</blockquote>
+            <figcaption>EL Systems</figcaption>
+        </figure>
+        <figure class="reactie">
+            <blockquote>Wij zijn super super super tevreden van het resultaat, van de communicatie en het totale verloop. Bedankt voor alles.</blockquote>
+            <figcaption>Athletica</figcaption>
+        </figure>
+    </div>
+</section>
+
+<div class="brand-band"><img decoding="async" src="img/banner-volledig.jpg" alt="Zien en gezien worden, van blikvanger tot wagenpark. Publi Belgium for signs" width="1654" height="677" loading="lazy"></div>
+
+<section id="studio" class="studio">
+    <div class="about-grid">
+        <div class="about-content">
+            <div class="about-copy rv">
+                <h2 class="display" style="font-size: clamp(2.2rem, 5.2vw, 4rem); margin: 0 0 1.8rem;">Dertig jaar<br>vakwerk in <em>Hasselt</em>.</h2>
+                <p class="body-copy">Wat in 1993 begon als een klassiek beletteringsatelier, groeide uit tot een werkhuis waar ontwerp, productie en plaatsing hand in hand gaan. Het ontwerp gebeurt onder de naam <strong>Heldrr</strong>, de uitvoering onder de naam <strong>Klaaar</strong>. Samen vormen ze Publi Belgium.</p>
+                <p class="body-copy">Dat maakt het verschil: onze ontwerper met meer dan dertig jaar ervaring, die uw gevelletter uittekent, staat naast de freesmachine die ze uitsnijdt. Kortere lijnen, minder misverstanden, en een resultaat dat er over tien jaar nog staat.</p>
+            </div>
+            <div class="traits rv">
+                <div class="trait"><h3>Alles onder &eacute;&eacute;n dak</h3></div>
+                <div class="trait"><h3>Duurzaam materiaal</h3></div>
+                <div class="trait"><h3>Eigen montage</h3></div>
+                <div class="trait"><h3>Bereikbaar na oplevering</h3></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="statement">
+    <figure class="quote rv">
+        <img src="img/sylvia-eric.jpg" alt="Sylvia De Spiegeleire en Eric Brans, eigenaars van Publi Belgium" width="1200" height="800" class="quote-face" loading="lazy" decoding="async">
+        <div>
+            <blockquote>Mensen onthouden wat ze zien. Een sterke visuele uitstraling zorgt ervoor dat uw zaak opvalt, vertrouwen wekt en blijft hangen bij klanten en bezoekers.</blockquote>
+            <figcaption>
+                <span class="quote-name">Sylvia De Spiegeleire &amp; Eric Brans</span>
+                <span class="quote-role">Eigenaars, Publi Belgium</span>
+            </figcaption>
+        </div>
+    </figure>
+</div>
+
+<section class="process" id="proces">
+    <div class="sec-head rv">
+        <div>
+            <span class="label">Hoe we werken</span>
+            <h2>Van schets<br>tot nazorg.</h2>
+        </div>
+    </div>
+    <div class="steps rv">
+        <div class="step">
+            <span class="step-num">01</span>
+            <h3>Van schets tot productie</h3>
+            <p>Wij komen langs, meten op en tekenen uit. Het resultaat ziet u voor de uitvoering.</p>
+        </div>
+        <div class="step">
+            <span class="step-num">02</span>
+            <h3>Goedkeuring</h3>
+            <p>Aanpassingen doen we tot het klopt, daarna pas gaat het in productie.</p>
+        </div>
+        <div class="step">
+            <span class="step-num">03</span>
+            <h3>Productie</h3>
+            <p>Onder eigen controle, in eigen huis.</p>
+        </div>
+        <div class="step">
+            <span class="step-num">04</span>
+            <h3>Plaatsing &amp; nazorg</h3>
+            <p>Door onszelf. Daarna blijven we bereikbaar voor onderhoud en bijbestellingen.</p>
+        </div>
+    </div>
+</section>
+
+<div class="offer" id="offerte">
+    <div class="offer-bg"><img src="img/b100.jpg" alt="De vestiging van Publi Belgium aan de Hellebeemden in Hasselt" width="1200" height="900" loading="lazy" decoding="async"></div>
+    <div class="offer-inner rv">
+        <span class="label">Vrijblijvend</span>
+        <h2>Zin om uw zaak <em>zichtbaar</em> te maken?</h2>
+        <p>Wij komen graag ter plaatse om een voorstel uit te werken, zonder verplichting.</p>
+        <div class="offer-lines">
+            <a href="#contact" class="btn-solid btn-licht" data-home><span class="btn-txt"><span data-t="Vraag een offerte aan">Vraag een offerte aan</span></span></a>
+            <span class="offer-note">Gratis advies &middot; antwoord binnen &eacute;&eacute;n werkdag</span>
+        </div>
+    </div>
+</div>
+
 <section class="work" id="realisaties">
     <div class="sec-head rv">
         <div>
@@ -2241,187 +2427,6 @@ a, button { -webkit-tap-highlight-color: transparent; }
     </div>
 </section>
 
-<div class="figures">
-    <div class="figures-grid">
-        <div class="fig rv"><div class="fig-num" data-count="30" data-suffix="+">30+</div><div class="fig-lab">Jaar ervaring</div></div>
-        <div class="fig rv"><div class="fig-num" data-count="5000" data-suffix="+">5000+</div><div class="fig-lab">Projecten geplaatst</div></div>
-        <div class="fig rv"><div class="fig-num" data-count="1000" data-suffix="+">1000+</div><div class="fig-lab">Klanten in Limburg &amp; ver daarbuiten</div></div>
-        <div class="fig rv"><div class="fig-num" data-count="1" data-suffix="">1</div><div class="fig-lab">Aanspreekpunt, van schets tot montage</div></div>
-    </div>
-</div>
-
-<section class="klanten" id="klanten">
-    <div class="sec-head rv">
-        <div>
-            <span class="label">Klanten</span>
-            <h2 class="display">Een greep uit<br><em>onze klanten.</em></h2>
-        </div>
-    </div>
-    <ul class="klant-wand rv">
-            <li class="klant"><img src="img/b070.png" alt="SD Worx" width="560" height="224" loading="lazy" decoding="async"></li>
-            <li class="klant"><img src="img/b071.png" alt="Plopsaland De Panne" width="560" height="224" loading="lazy" decoding="async"></li>
-            <li class="klant"><img src="img/b072.png" alt="Jessa Ziekenhuis" width="560" height="224" loading="lazy" decoding="async"></li>
-            <li class="klant"><img src="img/b073.png" alt="Hubo" width="560" height="224" loading="lazy" decoding="async"></li>
-            <li class="klant"><img src="img/b074.png" alt="Greenyard" width="560" height="224" loading="lazy" decoding="async"></li>
-            <li class="klant"><img src="img/b075.png" alt="Verelst" width="560" height="224" loading="lazy" decoding="async"></li>
-            <li class="klant"><img src="img/b076.png" alt="Sigma Coatings" width="560" height="224" loading="lazy" decoding="async"></li>
-            <li class="klant"><img src="img/b077.png" alt="MaxiWork" width="560" height="224" loading="lazy" decoding="async"></li>
-            <li class="klant"><img src="img/b078.png" alt="De Vlaamse Waterweg" width="560" height="224" loading="lazy" decoding="async"></li>
-            <li class="klant"><img src="img/b079.png" alt="UCLL Hogeschool" width="560" height="224" loading="lazy" decoding="async"></li>
-            <li class="klant"><img src="img/b080.png" alt="EL Systems" width="560" height="224" loading="lazy" decoding="async"></li>
-            <li class="klant"><img src="img/b081.png" alt="Grutman Home Decor" width="560" height="224" loading="lazy" decoding="async"></li>
-            <li class="klant"><img src="img/b082.png" alt="Socalim" width="560" height="224" loading="lazy" decoding="async"></li>
-            <li class="klant"><img src="img/b083.png" alt="Booot" width="560" height="224" loading="lazy" decoding="async"></li>
-            <li class="klant"><img src="img/b084.png" alt="F&amp;F Construct" width="560" height="224" loading="lazy" decoding="async"></li>
-            <li class="klant"><img src="img/b085.png" alt="Kachet" width="560" height="224" loading="lazy" decoding="async"></li>
-            <li class="klant"><img src="img/b086.png" alt="Van Mossel" width="560" height="224" loading="lazy" decoding="async"></li>
-            <li class="klant"><img src="img/b087.png" alt="Creneau International" width="560" height="224" loading="lazy" decoding="async"></li>
-            <li class="klant"><img src="img/b088.png" alt="ON IT" width="560" height="224" loading="lazy" decoding="async"></li>
-            <li class="klant"><img src="img/b089.png" alt="Varel Security Group" width="560" height="224" loading="lazy" decoding="async"></li>
-            <li class="klant"><img src="img/b090.png" alt="Auping" width="560" height="224" loading="lazy" decoding="async"></li>
-            <li class="klant"><img src="img/b091.png" alt="Benvitec" width="560" height="224" loading="lazy" decoding="async"></li>
-            <li class="klant"><img src="img/b092.png" alt="Tuaka Developers" width="560" height="224" loading="lazy" decoding="async"></li>
-            <li class="klant"><img src="img/b093.png" alt="Kolmont" width="560" height="224" loading="lazy" decoding="async"></li>
-            <li class="klant"><img src="img/b094.png" alt="ERA Nobis" width="560" height="224" loading="lazy" decoding="async"></li>
-            <li class="klant"><img src="img/b095.png" alt="Lieten-Lieten" width="560" height="224" loading="lazy" decoding="async"></li>
-            <li class="klant"><img src="img/b096.png" alt="ALK" width="560" height="224" loading="lazy" decoding="async"></li>
-            <li class="klant"><img src="img/b097.png" alt="loulou Pilates Studio" width="560" height="224" loading="lazy" decoding="async"></li>
-    </ul>
-    <p class="klant-noot rv">Staat uw logo hier nog niet bij? <a href="#contact" data-home>Laat het ons weten.</a></p>
-</section>
-
-<section class="reacties" id="reacties">
-    <div class="sec-head rv">
-        <div>
-            <span class="label">Referenties</span>
-            <h2 class="display">In hun<br><em>eigen woorden.</em></h2>
-        </div>
-    </div>
-    <div class="reactie-wand rv">
-        <figure class="reactie">
-            <blockquote>Wij zijn zeer tevreden voor de uitgevoerde werken. Bedankt voor de correcte samenwerking.</blockquote>
-            <figcaption>Cape Coatings</figcaption>
-        </figure>
-        <figure class="reactie">
-            <blockquote>Een heel mooi resultaat. We zijn tevreden. Bedankt.</blockquote>
-            <figcaption>Hartcentrum Hasselt</figcaption>
-        </figure>
-        <figure class="reactie">
-            <blockquote>Ik moet eerlijk zeggen dat ik het niet anders had verwacht, gezien de fijne ervaringen die ik in het verleden met jullie service heb gehad. Het is altijd prettig om te zien dat jullie betrokken en betrouwbaar blijven.</blockquote>
-            <figcaption>If Tech</figcaption>
-        </figure>
-        <figure class="reactie">
-            <blockquote>Ja, we zijn heel blij met het resultaat.</blockquote>
-            <figcaption>Jeta Consulting</figcaption>
-        </figure>
-        <figure class="reactie">
-            <blockquote>Ik ben echt onwijs tevreden over jullie diensten en services.</blockquote>
-            <figcaption>Fabian Office Center</figcaption>
-        </figure>
-        <figure class="reactie">
-            <blockquote>We zijn er trouwens supertevreden van, dankjewel voor de snelle service.</blockquote>
-            <figcaption>Optiek Unique</figcaption>
-        </figure>
-        <figure class="reactie">
-            <blockquote>Ze&eacute;r knap, super gedaan. Tot de volgende camionette.</blockquote>
-            <figcaption>Kitwerken Vanheel</figcaption>
-        </figure>
-        <figure class="reactie">
-            <blockquote>De auto is hier terug binnengebracht waarvoor dank. Hij ziet er super mooi uit.</blockquote>
-            <figcaption>Creneau International</figcaption>
-        </figure>
-        <figure class="reactie">
-            <blockquote>Heel tevreden, en fijne mensen bij Publi Belgium. Zo fijn dat er wordt meegedacht.</blockquote>
-            <figcaption>B Classic</figcaption>
-        </figure>
-        <figure class="reactie">
-            <blockquote>Ik was zelf toevallig aanwezig en we zijn zeer tevreden. Nogmaals bedankt voor de snelle service.</blockquote>
-            <figcaption>EL Systems</figcaption>
-        </figure>
-        <figure class="reactie">
-            <blockquote>Wij zijn super super super tevreden van het resultaat, van de communicatie en het totale verloop. Bedankt voor alles.</blockquote>
-            <figcaption>Athletica</figcaption>
-        </figure>
-    </div>
-</section>
-
-<div class="brand-band"><img decoding="async" src="img/banner-volledig.jpg" alt="Zien en gezien worden, van blikvanger tot wagenpark. Publi Belgium for signs" width="1654" height="677" loading="lazy"></div>
-
-<section id="studio" class="studio">
-    <div class="about-grid">
-        <div class="about-content">
-            <div class="about-copy rv">
-                <h2 class="display" style="font-size: clamp(2.2rem, 5.2vw, 4rem); margin: 0 0 1.8rem;">Dertig jaar<br>vakwerk in <em>Hasselt</em>.</h2>
-                <p class="body-copy">Wat in 1993 begon als een klassiek beletteringsatelier, groeide uit tot een werkhuis waar ontwerp, productie en plaatsing hand in hand gaan. Het ontwerp gebeurt onder de naam <strong>Heldrr</strong>, de uitvoering onder de naam <strong>Klaaar</strong>. Samen vormen ze Publi Belgium.</p>
-                <p class="body-copy">Dat maakt het verschil: onze ontwerper met meer dan dertig jaar ervaring, die uw gevelletter uittekent, staat naast de freesmachine die ze uitsnijdt. Kortere lijnen, minder misverstanden, en een resultaat dat er over tien jaar nog staat.</p>
-            </div>
-            <div class="traits rv">
-                <div class="trait"><h3>Alles onder &eacute;&eacute;n dak</h3></div>
-                <div class="trait"><h3>Duurzaam materiaal</h3></div>
-                <div class="trait"><h3>Eigen montage</h3></div>
-                <div class="trait"><h3>Bereikbaar na oplevering</h3></div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<div class="statement">
-    <figure class="quote rv">
-        <img src="img/sylvia-eric.jpg" alt="Sylvia De Spiegeleire en Eric Brans, eigenaars van Publi Belgium" width="1200" height="800" class="quote-face" loading="lazy" decoding="async">
-        <div>
-            <blockquote>Mensen onthouden wat ze zien. Een sterke visuele uitstraling zorgt ervoor dat uw zaak opvalt, vertrouwen wekt en blijft hangen bij klanten en bezoekers.</blockquote>
-            <figcaption>
-                <span class="quote-name">Sylvia De Spiegeleire &amp; Eric Brans</span>
-                <span class="quote-role">Eigenaars, Publi Belgium</span>
-            </figcaption>
-        </div>
-    </figure>
-</div>
-
-<section class="process" id="proces">
-    <div class="sec-head rv">
-        <div>
-            <span class="label">Hoe we werken</span>
-            <h2>Van schets<br>tot nazorg.</h2>
-        </div>
-    </div>
-    <div class="steps rv">
-        <div class="step">
-            <span class="step-num">01</span>
-            <h3>Van schets tot productie</h3>
-            <p>Wij komen langs, meten op en tekenen uit. Het resultaat ziet u voor de uitvoering.</p>
-        </div>
-        <div class="step">
-            <span class="step-num">02</span>
-            <h3>Goedkeuring</h3>
-            <p>Aanpassingen doen we tot het klopt, daarna pas gaat het in productie.</p>
-        </div>
-        <div class="step">
-            <span class="step-num">03</span>
-            <h3>Productie</h3>
-            <p>Onder eigen controle, in eigen huis.</p>
-        </div>
-        <div class="step">
-            <span class="step-num">04</span>
-            <h3>Plaatsing &amp; nazorg</h3>
-            <p>Door onszelf. Daarna blijven we bereikbaar voor onderhoud en bijbestellingen.</p>
-        </div>
-    </div>
-</section>
-
-<div class="offer" id="offerte">
-    <div class="offer-bg"><img src="img/b100.jpg" alt="De vestiging van Publi Belgium aan de Hellebeemden in Hasselt" width="1200" height="900" loading="lazy" decoding="async"></div>
-    <div class="offer-inner rv">
-        <span class="label">Vrijblijvend</span>
-        <h2>Zin om uw zaak <em>zichtbaar</em> te maken?</h2>
-        <p>Wij komen graag ter plaatse om een voorstel uit te werken, zonder verplichting.</p>
-        <div class="offer-lines">
-            <a href="#contact" class="btn-solid btn-licht" data-home><span class="btn-txt"><span data-t="Vraag een offerte aan">Vraag een offerte aan</span></span></a>
-            <span class="offer-note">Gratis advies &middot; antwoord binnen &eacute;&eacute;n werkdag</span>
-        </div>
-    </div>
-</div>
-
 <section class="contact" id="contact">
     <div class="contact-grid">
         <div class="rv">
@@ -2448,19 +2453,20 @@ a, button { -webkit-tap-highlight-color: transparent; }
                 </div>
             </div>
         </div>
-        <form class="rv" id="contactForm">
+        <form class="rv" id="contactForm" novalidate>
+            <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
             <p class="form-intro">Liever alles in &eacute;&eacute;n keer doorgeven? Vul dit in, dan bellen we u terug met een voorstel.</p>
             <div class="field-row">
-                <div class="field"><label for="f-naam">Naam *</label><input id="f-naam" type="text" required autocomplete="name"></div>
-                <div class="field"><label for="f-bedrijf">Bedrijf</label><input id="f-bedrijf" type="text" autocomplete="organization"></div>
+                <div class="field"><label for="f-naam">Naam *</label><input id="f-naam" name="naam" type="text" required autocomplete="name"></div>
+                <div class="field"><label for="f-bedrijf">Bedrijf</label><input id="f-bedrijf" name="bedrijf" type="text" autocomplete="organization"></div>
             </div>
             <div class="field-row">
-                <div class="field"><label for="f-mail">E-mail *</label><input id="f-mail" type="email" required autocomplete="email"></div>
-                <div class="field"><label for="f-tel">Telefoon</label><input id="f-tel" type="tel" autocomplete="tel"></div>
+                <div class="field"><label for="f-mail">E-mail *</label><input id="f-mail" name="email" type="email" required autocomplete="email"></div>
+                <div class="field"><label for="f-tel">Telefoon</label><input id="f-tel" name="telefoon" type="tel" autocomplete="tel"></div>
             </div>
             <div class="field">
                 <label for="f-dienst">Waarover gaat het? *</label>
-                <select id="f-dienst" required>
+                <select id="f-dienst" name="onderwerp" required>
                     <option value="">Kies een oplossing</option>
                     <option>Lichtreclame</option>
                     <option>Zuilen</option>
@@ -2473,10 +2479,11 @@ a, button { -webkit-tap-highlight-color: transparent; }
                     <option>Andere</option>
                 </select>
             </div>
-            <div class="field"><label for="f-bericht">Uw project *</label><textarea id="f-bericht" required placeholder="Vertel kort wat u in gedachten hebt&hellip;"></textarea></div>
+            <div class="field"><label for="f-bericht">Uw project *</label><textarea id="f-bericht" name="bericht" required placeholder="Vertel kort wat u in gedachten hebt&hellip;"></textarea></div>
             <div>
                 <button type="submit" class="btn-solid"><span class="btn-txt"><span data-t="Verstuur aanvraag">Verstuur aanvraag</span></span></button>
-                <p class="form-note" style="margin-top: 1rem;">We antwoorden binnen &eacute;&eacute;n werkdag.</p>
+                <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+                <p class="form-note" style="margin-top: 1rem;">We antwoorden binnen &eacute;&eacute;n werkdag. Uw gegevens gebruiken we enkel om uw vraag te beantwoorden.</p>
             </div>
         </form>
     </div>
@@ -3303,15 +3310,76 @@ document.addEventListener('keydown', e => {
 });
 
 /* ---------- formulier ---------- */
-document.getElementById('contactForm').addEventListener('submit', e => {
-  e.preventDefault();
-  const txt = e.target.querySelector('button[type="submit"] .btn-txt > span');
-  const btn = e.target.querySelector('button[type="submit"]');
+/* ---------- contactformulier ----------
+   Verstuurt de aanvraag via Web3Forms naar de mailbox van Publi Belgium.
+   Zolang er geen sleutel is ingevuld, of als het versturen mislukt, opent
+   het mailprogramma van de bezoeker met het bericht al ingevuld, zodat er
+   nooit een aanvraag verloren gaat. */
+const WEB3FORMS_KEY = '';                       // sleutel van Web3Forms (op het mailadres van Sylvia)
+const FORM_MAIL = 'sylvia@publibelgium.be';
+(function () {
+  const form = document.getElementById('contactForm');
+  if (!form) return;
+  const status = document.getElementById('formStatus');
+  const btn = form.querySelector('button[type="submit"]');
+  const txt = btn.querySelector('.btn-txt > span');
   const zet = v => { txt.textContent = v; txt.dataset.t = v; };
-  zet('Verzonden, bedankt');
-  btn.disabled = true;
-  setTimeout(() => { e.target.reset(); zet('Verstuur aanvraag'); btn.disabled = false; }, 3200);
-});
+  const meld = (t, soort) => { status.textContent = t; status.className = 'form-status' + (soort ? ' ' + soort : ''); };
+  const waarde = n => (form.elements[n] && form.elements[n].value || '').trim();
+
+  function viaMail() {
+    const onderwerp = 'Aanvraag via de website: ' + (waarde('onderwerp') || 'algemeen');
+    const tekst = [
+      'Naam: ' + waarde('naam'),
+      waarde('bedrijf') ? 'Bedrijf: ' + waarde('bedrijf') : '',
+      'E-mail: ' + waarde('email'),
+      waarde('telefoon') ? 'Telefoon: ' + waarde('telefoon') : '',
+      'Onderwerp: ' + waarde('onderwerp'),
+      '', waarde('bericht')
+    ].filter((r, i) => r !== '' || i === 5).join('\n');
+    const url = 'mailto:' + FORM_MAIL + '?subject=' + encodeURIComponent(onderwerp) + '&body=' + encodeURIComponent(tekst);
+    let ingesloten = false; try { ingesloten = window.self !== window.top; } catch (e) { ingesloten = true; }
+    if (ingesloten) window.open(url, '_blank'); else window.location.href = url;
+    meld('Uw mailprogramma opent met uw bericht. Druk daar nog op verzenden. Lukt dat niet? Mail ons op ' + FORM_MAIL + '.', 'ok');
+  }
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (form.elements.botcheck && form.elements.botcheck.checked) return;
+    form.querySelectorAll('.field').forEach(f => f.classList.remove('fout'));
+    const leeg = [...form.querySelectorAll('[required]')].filter(el => !el.value.trim() || (el.type === 'email' && !el.checkValidity()));
+    if (leeg.length) {
+      leeg.forEach(el => el.closest('.field') && el.closest('.field').classList.add('fout'));
+      meld(leeg.some(el => el.type === 'email' && el.value.trim()) ? 'Controleer uw e-mailadres.' : 'Vul de velden met een * in.', 'fout');
+      leeg[0].focus();
+      return;
+    }
+    if (!WEB3FORMS_KEY) { viaMail(); return; }
+    btn.disabled = true; zet('Bezig met verzenden'); meld('');
+    try {
+      const data = {
+        access_key: WEB3FORMS_KEY,
+        subject: 'Aanvraag via de website: ' + waarde('onderwerp'),
+        from_name: 'Website Publi Belgium',
+        replyto: waarde('email'),
+        Naam: waarde('naam'), Bedrijf: waarde('bedrijf'), 'E-mail': waarde('email'),
+        Telefoon: waarde('telefoon'), Onderwerp: waarde('onderwerp'), Bericht: waarde('bericht')
+      };
+      const r = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data)
+      });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.success) throw new Error(j.message || r.status);
+      form.reset();
+      zet('Verzonden, bedankt');
+      meld('Bedankt! We hebben uw aanvraag goed ontvangen en antwoorden binnen één werkdag.', 'ok');
+      setTimeout(() => { zet('Verstuur aanvraag'); btn.disabled = false; }, 4000);
+    } catch (err) {
+      zet('Verstuur aanvraag'); btn.disabled = false;
+      viaMail();
+    }
+  });
+})();
 
 
 /* ---------- kortere homepagina op gsm ----------
