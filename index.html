@@ -2493,7 +2493,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
             <div>
                 <button type="submit" class="btn-solid"><span class="btn-txt"><span data-t="Verstuur aanvraag">Verstuur aanvraag</span></span></button>
                 <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
-                <p class="form-note" style="margin-top: 1rem;">We antwoorden binnen &eacute;&eacute;n werkdag. Uw gegevens gebruiken we enkel om uw vraag te beantwoorden.</p>
+                <p class="form-note" style="margin-top: 1rem;">We antwoorden binnen &eacute;&eacute;n werkdag. Uw gegevens gebruiken we enkel om uw vraag te beantwoorden; het formulier wordt verwerkt via FormSubmit.</p>
             </div>
         </form>
     </div>
@@ -3322,12 +3322,13 @@ document.addEventListener('keydown', e => {
 
 /* ---------- formulier ---------- */
 /* ---------- contactformulier ----------
-   Verstuurt de aanvraag via Web3Forms naar de mailbox van Publi Belgium.
-   Zolang er geen sleutel is ingevuld, of als het versturen mislukt, opent
-   het mailprogramma van de bezoeker met het bericht al ingevuld, zodat er
-   nooit een aanvraag verloren gaat. */
-const WEB3FORMS_KEY = '';                       // sleutel van Web3Forms (op het mailadres van Sylvia)
-const FORM_MAIL = 'sylvia@publibelgium.be';
+   Verstuurt de aanvraag via FormSubmit rechtstreeks naar de mailbox van
+   Publi Belgium. FormSubmit vraagt bij de allereerste aanvraag eenmalig
+   een bevestiging via een mail aan dat adres. Tot dan, of als het
+   versturen ooit mislukt, opent het mailprogramma van de bezoeker met het
+   bericht al ingevuld, zodat er nooit een aanvraag verloren gaat. */
+const FORM_MAIL = 'sylvia.despiegeleire@publibelgium.be';
+const FORM_URL = 'https://formsubmit.co/ajax/' + FORM_MAIL;
 (function () {
   const form = document.getElementById('contactForm');
   if (!form) return;
@@ -3365,22 +3366,19 @@ const FORM_MAIL = 'sylvia@publibelgium.be';
       leeg[0].focus();
       return;
     }
-    if (!WEB3FORMS_KEY) { viaMail(); return; }
     btn.disabled = true; zet('Bezig met verzenden'); meld('');
     try {
       const data = {
-        access_key: WEB3FORMS_KEY,
-        subject: 'Aanvraag via de website: ' + waarde('onderwerp'),
-        from_name: 'Website Publi Belgium',
-        replyto: waarde('email'),
+        _subject: 'Aanvraag via de website: ' + waarde('onderwerp'),
+        _template: 'table', _captcha: 'false', _replyto: waarde('email'),
         Naam: waarde('naam'), Bedrijf: waarde('bedrijf'), 'E-mail': waarde('email'),
         Telefoon: waarde('telefoon'), Onderwerp: waarde('onderwerp'), Bericht: waarde('bericht')
       };
-      const r = await fetch('https://api.web3forms.com/submit', {
+      const r = await fetch(FORM_URL, {
         method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data)
       });
       const j = await r.json().catch(() => ({}));
-      if (!r.ok || !j.success) throw new Error(j.message || r.status);
+      if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || r.status);
       form.reset();
       zet('Verzonden, bedankt');
       meld('Bedankt! We hebben uw aanvraag goed ontvangen en antwoorden binnen één werkdag.', 'ok');
