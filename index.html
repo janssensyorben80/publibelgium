@@ -1044,6 +1044,16 @@
        homepagina met een knop om alles te tonen, een vaste bel- en
        mailbalk onderaan, en staande uitsnedes van de foto's. */
     .gsm-meer, .gsm-balk { display: none; }
+    /* ook op groot scherm toont de homepagina een selectie van de realisaties */
+    .tiles .gsm-weg { display: none !important; }
+    .gsm-meer.overal {
+        display: block; margin: 2.6rem auto 0; padding: 1.05rem 2.4rem;
+        background: none; border: 1px solid var(--ink); color: var(--ink);
+        font-family: var(--sans); font-size: 0.72rem; font-weight: 600;
+        letter-spacing: 0.16em; text-transform: uppercase; cursor: pointer;
+        transition: background .2s, color .2s;
+    }
+    @media (hover: hover) { .gsm-meer.overal:hover { background: var(--ink); color: var(--paper); } }
     @media (max-width: 720px) {
         .tiles .gsm-weg, .klant-wand .gsm-weg { display: none !important; }
         .gsm-meer {
@@ -3253,6 +3263,7 @@ document.getElementById('filters').addEventListener('click', e => {
   document.querySelectorAll('.filt').forEach(b => b.classList.toggle('is-on', b === btn));
   const f = btn.dataset.f;
   allTiles.forEach(t => { t.hidden = !(f === 'alles' || t.dataset.cat.split(/\s+/).includes(f)); });
+  beperkingen[0].open = false;
   pasBeperkingToe();
 });
 
@@ -3382,20 +3393,20 @@ const FORM_MAIL = 'sylvia@publibelgium.be';
 })();
 
 
-/* ---------- kortere homepagina op gsm ----------
-   Op een klein scherm tonen we een selectie van de realisaties en de
-   klanten, met een knop eronder om de rest alsnog te zien. Op een groot
-   scherm staat alles gewoon uitgeklapt. */
+/* ---------- kortere homepagina ----------
+   De homepagina toont een selectie van de realisaties (op elk scherm) en
+   op gsm ook van de klanten, met een knop eronder om de rest alsnog te
+   zien. Een filter kiezen toont opnieuw een selectie. */
 const gsm = window.matchMedia('(max-width: 720px)');
 const beperkingen = [
-  { el: document.getElementById('tiles'), max: 9, naam: 'realisaties', open: false, knop: null },
+  { el: document.getElementById('tiles'), max: 9, maxBreed: 9, overal: true, naam: 'realisaties', open: false, knop: null },
   { el: document.querySelector('.klant-wand'), max: 12, naam: 'klanten', open: false, knop: null },
 ];
 
 function maakKnop(b) {
   const k = document.createElement('button');
   k.type = 'button';
-  k.className = 'gsm-meer';
+  k.className = 'gsm-meer' + (b.overal ? ' overal' : '');
   k.addEventListener('click', () => { b.open = true; pasBeperkingToe(); });
   b.el.after(k);
   b.knop = k;
@@ -3409,7 +3420,8 @@ function pasBeperkingToe() {
     for (const el of b.el.children) {
       if (el.hidden) { el.classList.remove('gsm-weg'); continue; }
       zichtbaar++;
-      const weg = gsm.matches && !b.open && zichtbaar > b.max;
+      const max = gsm.matches ? b.max : b.maxBreed;
+      const weg = (gsm.matches || b.overal) && !b.open && zichtbaar > max;
       el.classList.toggle('gsm-weg', weg);
       if (weg) weggelaten++;
     }
