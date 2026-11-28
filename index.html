@@ -3328,7 +3328,8 @@ document.addEventListener('keydown', e => {
    versturen ooit mislukt, opent het mailprogramma van de bezoeker met het
    bericht al ingevuld, zodat er nooit een aanvraag verloren gaat. */
 const FORM_MAIL = 'sylvia.despiegeleire@publibelgium.be';
-const FORM_URL = 'https://formsubmit.co/ajax/' + FORM_MAIL;
+const FORM_ONTVANGER = 'janssensyorben@gmail.com';   // ontvangt de aanvragen, met een kopie naar FORM_MAIL
+const FORM_URL = 'https://formsubmit.co/ajax/' + FORM_ONTVANGER;
 (function () {
   const form = document.getElementById('contactForm');
   if (!form) return;
@@ -3370,7 +3371,7 @@ const FORM_URL = 'https://formsubmit.co/ajax/' + FORM_MAIL;
     try {
       const data = {
         _subject: 'Aanvraag via de website: ' + waarde('onderwerp'),
-        _template: 'table', _captcha: 'false', _replyto: waarde('email'),
+        _template: 'table', _captcha: 'false', _replyto: waarde('email'), _cc: FORM_MAIL,
         Naam: waarde('naam'), Bedrijf: waarde('bedrijf'), 'E-mail': waarde('email'),
         Telefoon: waarde('telefoon'), Onderwerp: waarde('onderwerp'), Bericht: waarde('bericht')
       };
