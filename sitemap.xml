@@ -1,4 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://publibelgium.be/</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://publibelgium.be/</loc></url>
+  <url><loc>https://publibelgium.be/lichtreclame/</loc></url>
+  <url><loc>https://publibelgium.be/zuilen/</loc></url>
+  <url><loc>https://publibelgium.be/gevelaankleding/</loc></url>
+  <url><loc>https://publibelgium.be/voertuigbelettering/</loc></url>
+  <url><loc>https://publibelgium.be/vastgoed/</loc></url>
+  <url><loc>https://publibelgium.be/interieur/</loc></url>
+  <url><loc>https://publibelgium.be/projecten/</loc></url>
+  <url><loc>https://publibelgium.be/branding/</loc></url>
+  <url><loc>https://publibelgium.be/andere/</loc></url>
+  <url><loc>https://publibelgium.be/voorwaarden/</loc></url>
 </urlset>
