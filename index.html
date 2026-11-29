@@ -1360,6 +1360,20 @@
     @keyframes manDichter { from { scale: 1; } to { scale: 1.06; } }
     @keyframes merkOp { from { opacity: 0; transform: translateY(3vh); } to { opacity: 1; transform: none; } }
 
+    /* paginawissel op een breed scherm: het manneke links op mint, rechts het
+       koraalvlak met logo en slogan, zoals het openingsscherm. De twee helften
+       komen samen langs de schuine lijn van het logo. */
+    .w-hr-merk { display: none; }
+    @media (min-width: 721px) and (min-aspect-ratio: 3/2) {
+        .w-hl img { position: absolute; top: 0; left: calc(50% - 97vh); }
+        .w-hr { background: var(--coral); }
+        .w-hr > img { display: none; }
+        .w-hr-merk .w-rond img { position: static; transform: none; height: auto; width: 74%; }
+        .w-hr-merk {
+            display: grid; position: absolute; top: 50%; left: calc(50% + 8vh); right: 0;
+            transform: translateY(-50%); justify-items: center; gap: 4.5vh; text-align: center;
+        }
+    }
     @media (max-width: 720px) {
         /* op een gsm speelt de overgang niet; het openingsscherm toont enkel het manneke op mint */
         .w-koraal { display: none; }
@@ -3486,7 +3500,7 @@ toonPagina();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(zet);
 })();
 </script>
-<div class="wisselstrepen" id="wisselstrepen" aria-hidden="true"><div class="w-split"><div class="w-h w-hl"><img decoding="async" src="manneke-split.jpg" alt=""></div><div class="w-h w-hr"><img decoding="async" src="manneke-split.jpg" alt=""></div></div><div class="wisselstrepen-in"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="wissel-merk"><img decoding="async" class="wissel-logo" alt=""></div><div class="w-mint"><div class="w-man"><video class="w-film" src="manneke.mp4" poster="manneke-poster.jpg" muted playsinline preload="auto"></video></div></div><div class="w-koraal"><div class="w-merk"><div class="w-rond"><img decoding="async" class="w-logo" alt=""></div><div class="w-leus">zien en<br>gezien worden<small>van blikvanger tot wagenpark</small></div></div></div></div>
+<div class="wisselstrepen" id="wisselstrepen" aria-hidden="true"><div class="w-split"><div class="w-h w-hl"><img decoding="async" src="manneke-split.jpg" alt=""></div><div class="w-h w-hr"><img decoding="async" src="manneke-split.jpg" alt=""><div class="w-hr-merk"><div class="w-rond"><img decoding="async" class="w-logo2" alt=""></div><div class="w-leus">zien en<br>gezien worden<small>van blikvanger tot wagenpark</small></div></div></div></div><div class="wisselstrepen-in"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="wissel-merk"><img decoding="async" class="wissel-logo" alt=""></div><div class="w-mint"><div class="w-man"><video class="w-film" src="manneke.mp4" poster="manneke-poster.jpg" muted playsinline preload="auto"></video></div></div><div class="w-koraal"><div class="w-merk"><div class="w-rond"><img decoding="async" class="w-logo" alt=""></div><div class="w-leus">zien en<br>gezien worden<small>van blikvanger tot wagenpark</small></div></div></div></div>
 
 <script>
 /* De overgang tussen de startpagina en een oplossingspagina. De schuine
@@ -3505,6 +3519,8 @@ toonPagina();
   if (bron && merk) { merk.src = bron.currentSrc || bron.src; } else if (merk) { merk.remove(); }
   var merk2 = strepen.querySelector('.wissel-logo');
   if (bron && merk2) { merk2.src = bron.currentSrc || bron.src; }
+  var merk3 = strepen.querySelector('.w-logo2');
+  if (bron && merk3) { merk3.src = bron.currentSrc || bron.src; }
 
   var bezig = false;
   // het manneke: een korte film (Higgsfield), stil, inline
