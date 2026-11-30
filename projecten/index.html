@@ -3532,10 +3532,13 @@ const FORM_URL = 'https://formsubmit.co/ajax/' + FORM_ONTVANGER;
         Naam: waarde('naam'), Bedrijf: waarde('bedrijf'), 'E-mail': waarde('email'),
         Telefoon: waarde('telefoon'), Onderwerp: waarde('onderwerp'), Bericht: waarde('bericht')
       };
+      const stop = new AbortController();
+      const wacht = setTimeout(() => stop.abort(), 12000);   // dienst traag of onbereikbaar: val terug op mail
       const r = await fetch(FORM_URL, {
-        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data)
+        signal: stop.signal, method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data)
       });
       const j = await r.json().catch(() => ({}));
+      clearTimeout(wacht);
       if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || r.status);
       form.reset();
       zet('Verzonden, bedankt');
