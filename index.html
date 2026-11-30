@@ -3381,6 +3381,7 @@ const FORM_URL = 'https://formsubmit.co/ajax/' + FORM_ONTVANGER;
       const data = {
         _subject: 'Aanvraag via de website: ' + waarde('onderwerp'),
         _template: 'table', _captcha: 'false', _replyto: waarde('email'),
+        _autoresponse: 'Bedankt voor uw aanvraag bij Publi Belgium. We hebben uw bericht goed ontvangen en antwoorden binnen één werkdag. Hieronder vindt u een kopie van uw aanvraag. Dringend? Bel ons op 0470 60 70 21.',
         Naam: waarde('naam'), Bedrijf: waarde('bedrijf'), email: waarde('email'),
         Telefoon: waarde('telefoon'), Onderwerp: waarde('onderwerp'), Bericht: waarde('bericht')
       };
