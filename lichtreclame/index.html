@@ -752,6 +752,12 @@
     .form-status { margin-top: 1rem; font-size: 0.92rem; min-height: 1.2em; }
     .form-status.fout { color: #9B2C1F; }
     .form-status.ok { color: var(--ink); font-weight: 600; }
+    .form-klaar { border: 1px solid rgba(26, 26, 26, 0.14); border-top: 4px solid var(--mint); background: #fff; padding: clamp(1.8rem, 4vw, 2.8rem); text-align: center; outline: none; }
+    .form-klaar svg { width: 64px; height: 64px; display: block; margin: 0 auto 1.2rem; }
+    .form-klaar h3 { font-family: var(--serif); font-weight: 700; font-size: clamp(1.6rem, 3vw, 2.1rem); line-height: 1.1; margin-bottom: 0.8rem; color: var(--ink); }
+    .form-klaar p { font-size: 1rem; color: var(--ink); max-width: 44ch; margin: 0 auto 0.7rem; }
+    .form-klaar p.klein { font-size: 0.88rem; opacity: 0.72; }
+    .form-klaar button { margin-top: 1rem; background: none; border: 0; border-bottom: 2px solid var(--coral); padding: 0.2rem 0; font: inherit; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); cursor: pointer; }
     .field.fout input, .field.fout select, .field.fout textarea { border-bottom-color: #9B2C1F; }
 
     /* ---------- footer ---------- */
@@ -3531,6 +3537,21 @@ const FORM_URL = 'https://formsubmit.co/ajax/' + FORM_ONTVANGER;
     meld('Uw mailprogramma opent met uw bericht. Druk daar nog op verzenden. Lukt dat niet? Mail ons op ' + FORM_MAIL + '.', 'ok');
   }
 
+  // na een geslaagde verzending maakt het formulier plaats voor een duidelijke bevestiging
+  function toonKlaar(naam, mail) {
+    const k = document.createElement('div');
+    k.className = 'form-klaar'; k.tabIndex = -1; k.setAttribute('role', 'status');
+    k.innerHTML = '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#9FB9AF"/><path d="M19 33.5l9 9 17-19" fill="none" stroke="#1A1A1A" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+      + '<h3>Uw aanvraag is verzonden</h3><p class="k1"></p><p class="klein k2"></p><button type="button">Nog een aanvraag versturen</button>';
+    k.querySelector('.k1').textContent = 'Bedankt' + (naam ? ', ' + naam : '') + '. We hebben uw bericht goed ontvangen en nemen zo spoedig mogelijk contact met u op.';
+    k.querySelector('.k2').textContent = 'Een bevestiging is onderweg naar ' + mail + '. Niets ontvangen? Kijk dan even bij uw ongewenste mail.';
+    k.querySelector('button').addEventListener('click', () => { k.remove(); form.style.display = ''; });
+    form.style.display = 'none';
+    form.insertAdjacentElement('afterend', k);
+    k.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    k.focus({ preventScroll: true });
+  }
+
   form.addEventListener('submit', async e => {
     e.preventDefault();
     if (form.elements.botcheck && form.elements.botcheck.checked) return;
@@ -3542,7 +3563,7 @@ const FORM_URL = 'https://formsubmit.co/ajax/' + FORM_ONTVANGER;
       leeg[0].focus();
       return;
     }
-    btn.disabled = true; zet('Bezig met verzenden'); meld('');
+    btn.disabled = true; zet('Bezig met verzenden'); meld('Even geduld, uw aanvraag wordt verstuurd. Dit kan enkele seconden duren.');
     try {
       const data = {
         _subject: 'Aanvraag via de website: ' + waarde('onderwerp'),
@@ -3559,16 +3580,13 @@ const FORM_URL = 'https://formsubmit.co/ajax/' + FORM_ONTVANGER;
       const j = await r.json().catch(() => ({}));
       clearTimeout(wacht);
       if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || r.status);
+      toonKlaar(waarde('naam'), waarde('email'));
       form.reset();
-      zet('Verzonden, bedankt');
-      meld('Bedankt! We hebben uw aanvraag goed ontvangen en antwoorden zo spoedig mogelijk.', 'ok');
-      setTimeout(() => { zet('Verstuur aanvraag'); btn.disabled = false; }, 4000);
+      zet('Verstuur aanvraag'); btn.disabled = false; meld('');
     } catch (err) {
       zet('Verstuur aanvraag'); btn.disabled = false;
-      if (err && err.name === 'AbortError') {
-        // te lang geen antwoord: de aanvraag kan toch toegekomen zijn, dus geen tweede mail openen
-        meld('Het versturen duurt langer dan verwacht. Krijgt u geen bevestiging per mail? Bel ons dan op 0470 60 70 21 of mail naar ' + FORM_MAIL + '.', 'ok');
-      } else viaMail();
+      // alles loopt via het formulier: er opent nooit een mailprogramma
+      meld('Uw aanvraag is niet verzonden. Probeer het over een minuut opnieuw, of bel ons op 0470 60 70 21.', 'fout');
     }
   });
 })();
