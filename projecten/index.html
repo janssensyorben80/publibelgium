@@ -1859,7 +1859,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
         <p>Wij komen graag ter plaatse om een voorstel uit te werken, zonder verplichting.</p>
         <div class="offer-lines">
             <a href="#contact" class="btn-solid btn-licht" data-home><span class="btn-txt"><span data-t="Vraag een offerte aan">Vraag een offerte aan</span></span></a>
-            <span class="offer-note">Gratis advies &middot; antwoord binnen &eacute;&eacute;n werkdag</span>
+            <span class="offer-note">Gratis advies &middot; antwoord zo spoedig mogelijk</span>
         </div>
     </div>
 </div>
@@ -2502,7 +2502,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
             <div>
                 <button type="submit" class="btn-solid"><span class="btn-txt"><span data-t="Verstuur aanvraag">Verstuur aanvraag</span></span></button>
                 <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
-                <p class="form-note" style="margin-top: 1rem;">We antwoorden binnen &eacute;&eacute;n werkdag. Uw gegevens gebruiken we enkel om uw vraag te beantwoorden; het formulier wordt verwerkt via FormSubmit.</p>
+                <p class="form-note" style="margin-top: 1rem;">We antwoorden zo spoedig mogelijk. Uw gegevens gebruiken we enkel om uw vraag te beantwoorden; het formulier wordt verwerkt via FormSubmit.</p>
             </div>
         </form>
     </div>
@@ -3529,7 +3529,7 @@ const FORM_URL = 'https://formsubmit.co/ajax/' + FORM_ONTVANGER;
       const data = {
         _subject: 'Aanvraag via de website: ' + waarde('onderwerp'),
         _template: 'table', _captcha: 'false', _replyto: waarde('email'),
-        _autoresponse: 'Bedankt voor uw aanvraag bij Publi Belgium. We hebben uw bericht goed ontvangen en antwoorden binnen één werkdag. Hieronder vindt u een kopie van uw aanvraag. Dringend? Bel ons op 0470 60 70 21.',
+        _autoresponse: 'Bedankt voor uw aanvraag bij Publi Belgium. We hebben uw bericht goed ontvangen en antwoorden zo spoedig mogelijk. Hieronder vindt u een kopie van uw aanvraag. Dringend? Bel ons op 0470 60 70 21.',
         Naam: waarde('naam'), Bedrijf: waarde('bedrijf'), email: waarde('email'),
         Telefoon: waarde('telefoon'), Onderwerp: waarde('onderwerp'), Bericht: waarde('bericht')
       };
@@ -3543,7 +3543,7 @@ const FORM_URL = 'https://formsubmit.co/ajax/' + FORM_ONTVANGER;
       if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || r.status);
       form.reset();
       zet('Verzonden, bedankt');
-      meld('Bedankt! We hebben uw aanvraag goed ontvangen en antwoorden binnen één werkdag.', 'ok');
+      meld('Bedankt! We hebben uw aanvraag goed ontvangen en antwoorden zo spoedig mogelijk.', 'ok');
       setTimeout(() => { zet('Verstuur aanvraag'); btn.disabled = false; }, 4000);
     } catch (err) {
       zet('Verstuur aanvraag'); btn.disabled = false;
