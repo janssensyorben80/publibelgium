@@ -752,12 +752,17 @@
     .form-status { margin-top: 1rem; font-size: 0.92rem; min-height: 1.2em; }
     .form-status.fout { color: #9B2C1F; }
     .form-status.ok { color: var(--ink); font-weight: 600; }
-    .form-klaar { border: 1px solid rgba(26, 26, 26, 0.14); border-top: 4px solid var(--mint); background: #fff; padding: clamp(1.8rem, 4vw, 2.8rem); text-align: center; outline: none; }
+    .form-klaar { border: 1px solid rgba(26, 26, 26, 0.14); border-top: 4px solid var(--coral); background: #fff; padding: clamp(1.8rem, 4vw, 2.8rem); text-align: center; outline: none; }
     .form-klaar svg { width: 64px; height: 64px; display: block; margin: 0 auto 1.2rem; }
     .form-klaar h3 { font-family: var(--serif); font-weight: 700; font-size: clamp(1.6rem, 3vw, 2.1rem); line-height: 1.1; margin-bottom: 0.8rem; color: var(--ink); }
     .form-klaar p { font-size: 1rem; color: var(--ink); max-width: 44ch; margin: 0 auto 0.7rem; }
     .form-klaar p.klein { font-size: 0.88rem; opacity: 0.72; }
-    .form-klaar button { margin-top: 1rem; background: none; border: 0; border-bottom: 2px solid var(--coral); padding: 0.2rem 0; font: inherit; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); cursor: pointer; }
+    .form-klaar .klaar-stap { display: block; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink); opacity: 0.6; margin-bottom: 0.6rem; }
+    .form-klaar p a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+    .form-klaar p a[href^="tel"] { white-space: nowrap; }
+    .form-klaar .klaar-knoppen { display: flex; flex-wrap: wrap; gap: 0.6rem 1.8rem; justify-content: center; margin-top: 1.4rem; }
+    .form-klaar .klaar-opnieuw { background: var(--ink); color: #fff; text-decoration: none; padding: 0.95rem 1.5rem; font-size: 0.74rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
+    .form-klaar button { margin-top: 0; background: none; border: 0; border-bottom: 2px solid var(--coral); padding: 0.2rem 0; font: inherit; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); cursor: pointer; }
     .field.fout input, .field.fout select, .field.fout textarea { border-bottom-color: #9B2C1F; }
 
     /* ---------- footer ---------- */
@@ -2506,9 +2511,9 @@ a, button { -webkit-tap-highlight-color: transparent; }
             </div>
             <div class="field"><label for="f-bericht">Uw project *</label><textarea id="f-bericht" name="bericht" required placeholder="Vertel kort wat u in gedachten hebt&hellip;"></textarea></div>
             <div>
-                <button type="submit" class="btn-solid"><span class="btn-txt"><span data-t="Verstuur aanvraag">Verstuur aanvraag</span></span></button>
+                <button type="submit" class="btn-solid"><span class="btn-txt"><span data-t="Verstuur via mail">Verstuur via mail</span></span></button>
                 <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
-                <p class="form-note" style="margin-top: 1rem;">We antwoorden zo spoedig mogelijk. Uw gegevens gebruiken we enkel om uw vraag te beantwoorden; het formulier wordt verwerkt via FormSubmit.</p>
+                <p class="form-note" style="margin-top: 1rem;">We antwoorden zo spoedig mogelijk. Uw gegevens gebruiken we enkel om uw vraag te beantwoorden. Na uw klik opent uw mailprogramma met uw aanvraag klaar om te verzenden.</p>
             </div>
         </form>
     </div>
@@ -3517,14 +3522,10 @@ document.addEventListener('keydown', e => {
 
 /* ---------- formulier ---------- */
 /* ---------- contactformulier ----------
-   Verstuurt de aanvraag via FormSubmit rechtstreeks naar de mailbox van
-   Publi Belgium. FormSubmit vraagt bij de allereerste aanvraag eenmalig
-   een bevestiging via een mail aan dat adres. Tot dan, of als het
-   versturen ooit mislukt, opent het mailprogramma van de bezoeker met het
-   bericht al ingevuld, zodat er nooit een aanvraag verloren gaat. */
+   Het formulier gebruikt geen tussendienst. Na controle van de velden
+   opent het mailprogramma van de bezoeker met een net opgemaakte mail aan
+   Publi Belgium; de bezoeker drukt daar zelf op verzenden. */
 const FORM_MAIL = 'sylvia.despiegeleire@publibelgium.be';
-const FORM_ONTVANGER = FORM_MAIL;   // aanvragen komen enkel bij Sylvia toe
-const FORM_URL = 'https://formsubmit.co/ajax/' + FORM_ONTVANGER;
 (function () {
   const form = document.getElementById('contactForm');
   if (!form) return;
@@ -3537,28 +3538,35 @@ const FORM_URL = 'https://formsubmit.co/ajax/' + FORM_ONTVANGER;
 
   function viaMail() {
     const onderwerp = 'Aanvraag via de website: ' + (waarde('onderwerp') || 'algemeen');
+    const naam = waarde('naam'), bedrijf = waarde('bedrijf');
     const tekst = [
-      'Naam: ' + waarde('naam'),
-      waarde('bedrijf') ? 'Bedrijf: ' + waarde('bedrijf') : '',
+      'Beste Publi Belgium,', '',
+      waarde('bericht'), '',
+      'Met vriendelijke groeten,',
+      naam + (bedrijf ? '\r\n' + bedrijf : ''), '',
+      '----------------------------------------',
+      'Onderwerp: ' + (waarde('onderwerp') || 'algemeen'),
+      waarde('telefoon') ? 'Telefoon: ' + waarde('telefoon') : null,
       'E-mail: ' + waarde('email'),
-      waarde('telefoon') ? 'Telefoon: ' + waarde('telefoon') : '',
-      'Onderwerp: ' + waarde('onderwerp'),
-      '', waarde('bericht')
-    ].filter((r, i) => r !== '' || i === 5).join('\n');
+      'Verstuurd via het formulier op publibelgium.be'
+    ].filter(r => r !== null).join('\r\n');
     const url = 'mailto:' + FORM_MAIL + '?subject=' + encodeURIComponent(onderwerp) + '&body=' + encodeURIComponent(tekst);
     let ingesloten = false; try { ingesloten = window.self !== window.top; } catch (e) { ingesloten = true; }
     if (ingesloten) window.open(url, '_blank'); else window.location.href = url;
-    meld('Uw mailprogramma opent met uw bericht. Druk daar nog op verzenden. Lukt dat niet? Mail ons op ' + FORM_MAIL + '.', 'ok');
+    toonMail(url);
   }
 
-  // na een geslaagde verzending maakt het formulier plaats voor een duidelijke bevestiging
-  function toonKlaar(naam, mail) {
+  // na de klik maakt het formulier plaats voor een duidelijke volgende stap
+  function toonMail(url) {
+    const oud = form.parentNode.querySelector('.form-klaar'); if (oud) oud.remove();
     const k = document.createElement('div');
     k.className = 'form-klaar'; k.tabIndex = -1; k.setAttribute('role', 'status');
-    k.innerHTML = '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#9FB9AF"/><path d="M19 33.5l9 9 17-19" fill="none" stroke="#1A1A1A" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-      + '<h3>Uw aanvraag is verzonden</h3><p class="k1"></p><p class="klein k2"></p><button type="button">Nog een aanvraag versturen</button>';
-    k.querySelector('.k1').textContent = 'Bedankt' + (naam ? ', ' + naam : '') + '. We hebben uw bericht goed ontvangen en nemen zo spoedig mogelijk contact met u op.';
-    k.querySelector('.k2').textContent = 'We antwoorden op ' + mail + '. Dringend? Bel ons op 0470 60 70 21.';
+    k.innerHTML = '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#F6AD90"/><rect x="17" y="22" width="30" height="21" rx="2" fill="none" stroke="#1A1A1A" stroke-width="3.5"/><path d="M18 24l14 11 14-11" fill="none" stroke="#1A1A1A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+      + '<span class="klaar-stap">Nog &eacute;&eacute;n stap</span><h3>Druk op verzenden in uw mail</h3>'
+      + '<p>Uw mailprogramma is geopend met uw aanvraag al ingevuld. Druk daar op <strong>Verzenden</strong>, dan komt ze rechtstreeks bij ons toe.</p>'
+      + '<p class="klein">Opent er niets? Mail ons op <a href="mailto:' + FORM_MAIL + '">' + FORM_MAIL + '</a> of bel <a href="tel:+32470607021">0470 60 70 21</a>.</p>'
+      + '<div class="klaar-knoppen"><a class="klaar-opnieuw">Open de mail opnieuw</a><button type="button">Terug naar het formulier</button></div>';
+    k.querySelector('.klaar-opnieuw').href = url;
     k.querySelector('button').addEventListener('click', () => { k.remove(); form.style.display = ''; });
     form.style.display = 'none';
     form.insertAdjacentElement('afterend', k);
@@ -3577,31 +3585,8 @@ const FORM_URL = 'https://formsubmit.co/ajax/' + FORM_ONTVANGER;
       leeg[0].focus();
       return;
     }
-    btn.disabled = true; zet('Bezig met verzenden'); meld('Even geduld, uw aanvraag wordt verstuurd. Dit kan enkele seconden duren.');
-    try {
-      const data = {
-        _subject: 'Aanvraag via de website: ' + waarde('onderwerp'),
-        _template: 'table', _captcha: 'false', _replyto: waarde('email'),
-        _autoresponse: 'Bedankt voor uw aanvraag bij Publi Belgium. We hebben uw bericht goed ontvangen en antwoorden zo spoedig mogelijk. Hieronder vindt u een kopie van uw aanvraag. Dringend? Bel ons op 0470 60 70 21.',
-        Naam: waarde('naam'), Bedrijf: waarde('bedrijf'), email: waarde('email'),
-        Telefoon: waarde('telefoon'), Onderwerp: waarde('onderwerp'), Bericht: waarde('bericht')
-      };
-      const stop = new AbortController();
-      const wacht = setTimeout(() => stop.abort(), 45000);   // dienst erg traag: stop met wachten
-      const r = await fetch(FORM_URL, {
-        signal: stop.signal, method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data)
-      });
-      const j = await r.json().catch(() => ({}));
-      clearTimeout(wacht);
-      if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || r.status);
-      toonKlaar(waarde('naam'), waarde('email'));
-      form.reset();
-      zet('Verstuur aanvraag'); btn.disabled = false; meld('');
-    } catch (err) {
-      zet('Verstuur aanvraag'); btn.disabled = false;
-      // alles loopt via het formulier: er opent nooit een mailprogramma
-      meld('Uw aanvraag is niet verzonden. Probeer het over een minuut opnieuw, of bel ons op 0470 60 70 21.', 'fout');
-    }
+    meld('');
+    viaMail();
   });
 })();
 
