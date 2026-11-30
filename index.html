@@ -3381,7 +3381,7 @@ const FORM_URL = 'https://formsubmit.co/ajax/' + FORM_ONTVANGER;
       const data = {
         _subject: 'Aanvraag via de website: ' + waarde('onderwerp'),
         _template: 'table', _captcha: 'false', _replyto: waarde('email'),
-        Naam: waarde('naam'), Bedrijf: waarde('bedrijf'), 'E-mail': waarde('email'),
+        Naam: waarde('naam'), Bedrijf: waarde('bedrijf'), email: waarde('email'),
         Telefoon: waarde('telefoon'), Onderwerp: waarde('onderwerp'), Bericht: waarde('bericht')
       };
       const stop = new AbortController();
